@@ -1,32 +1,148 @@
 #include <Lexer.hpp>
 #include <string>
+#include <iostream>
+#include <unordered_map>
+
+
+const std::unordered_map<std::string , TokenType> KEYWORDS =
+{
+    {"wenn", TokenType::WENN},
+    {"sonst", TokenType::SONST},
+    {"solange", TokenType::SOLANGE},
+    {"fuer", TokenType::FUER},
+    {"sei", TokenType::SEI},
+    {"mut", TokenType::MUT},
+    {"zeig", TokenType::ZEIG},
+    {"funktion", TokenType::FUNKTION},
+    {"weiter", TokenType::WEITER},
+    {"abbruch", TokenType::ABBRUCH},
+    {"in", TokenType::IN},
+    {"bis", TokenType::BIS},
+    {"wahr", TokenType::WAHR},
+    {"falsch", TokenType::FALSCH},
+    {"und", TokenType::UND},
+    {"oder", TokenType::ODER},
+    {"idx", TokenType::INDEX},
+    {"schritt", TokenType::SCHRITT},
+    {"zurueck", TokenType::ZURUECK},
+    {"nicht", TokenType::NICHT}
+};
 
 bool Lexer::isAtEnd()
 {
-    return current >= source.length();
+    return current >= source.size();
 }
 
 char Lexer::advance()
 {
-   
+    
     return source[current++];
 }
 
 char Lexer::peek()
 {
-    return source[current+1];
+    if(isAtEnd()) return '\0';
+    return source[current];
 }
 
 char Lexer::peekNext()
 {
-    return source[current + 2];
+    if(current + 1 >= source.size()) return '\0';
+    return source[current + 1];
 }
 
 bool Lexer::match(char expected)
 {
-    if(source[current + 1] == expected)
+    if(isAtEnd() || source[current] != expected)
     {
-        return true;
+        return false;
     }
-    return false;
+    current++;
+    return true;
+}
+
+void Lexer::addToken(TokenType type)
+{
+    std::string lexeme = source.substr(start  , current - start);
+    tokens.push_back(Token(line , lexeme , type));
+}
+
+void Lexer::scanToken()
+{
+    char c = advance();
+
+    switch (c)
+    {
+    case '+':
+        addToken(TokenType::PLUS);
+        break;
+    case '-':
+        addToken(TokenType::MINUS);
+        break;
+    case '/':
+        addToken(TokenType::SLASH);
+        break;
+    case '*':
+        addToken(TokenType::STAR);
+        break;
+    case '\n':
+        line++;
+        break;
+    case ';':
+        addToken(TokenType::SEMICOLON);
+        break;
+    case '(':
+        addToken(TokenType::LPAREN);
+        break;
+    case ')':
+        addToken(TokenType::RPAREN);
+        break;
+    case '\r':
+        break;
+    case '\t':
+        break;
+    case ' ':
+        break;
+    default:
+        if(std::isalpha(c) || c == '_')
+        {
+            identifier();
+        }
+        else
+        {
+            std::cout<<"Error on line "<<line<<std::endl;
+        }
+        
+        break;
+    }
+}
+
+std::vector<Token> Lexer::scanTokens()
+{
+    while(!isAtEnd())
+    {
+        start = current;
+        scanToken();
+    }
+    tokens.push_back(Token(line , "", TokenType::END_OF_FILE ));
+    return tokens;
+}
+
+void Lexer::identifier()
+{
+    while(std::isalnum(peek()) || match('_') )
+    {
+        advance();
+    }
+    std::string idf = source.substr(start , current-start);
+    auto it = KEYWORDS.find(idf);
+    if(it != KEYWORDS.end())
+    {
+        addToken(it->second);
+    }
+    else
+    {
+        addToken(TokenType::IDENTIFIER);
+    }
+
 }
