@@ -82,6 +82,9 @@ void Lexer::scanToken()
     case '/':
         addToken(TokenType::SLASH);
         break;
+    case '.':
+        addToken(TokenType::DOT);
+        break;
     case '*':
         addToken(TokenType::STAR);
         break;
@@ -107,6 +110,10 @@ void Lexer::scanToken()
         if(std::isalpha(c) || c == '_')
         {
             identifier();
+        }
+        else if(std::isdigit(c))
+        {
+            number();
         }
         else
         {
@@ -144,5 +151,25 @@ void Lexer::identifier()
     {
         addToken(TokenType::IDENTIFIER);
     }
+}
 
+void Lexer::number()
+{
+    while(std::isdigit(peek()))
+    {
+        advance();
+    }
+    if(peek() == '.' && std::isdigit(peekNext()))
+    {
+        advance();
+        while(std::isdigit(peek()))
+        {
+            advance();
+        }
+        addToken(TokenType::FLOAT_LITERAL);
+    }
+    else
+    {
+        addToken(TokenType::INT_LITERAL);
+    }
 }
