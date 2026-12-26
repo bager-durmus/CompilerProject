@@ -12,6 +12,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_executable(compiler
 	main.cpp
 	src/Lexer.cpp
+	src/Parser.cpp
 )
 
 target_include_directories(compiler PRIVATE include)
