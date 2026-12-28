@@ -15,7 +15,7 @@ Token Parser::previous()
 
 bool Parser::isAtEnd()
 {
-    return peek().type == TokenType::END_OF_FILE ;
+    return peek().type == TokenType::END_OF_FILE;
 }
 
 Token Parser::advance()
@@ -92,7 +92,7 @@ std::unique_ptr<Expr> Parser::term()
 std::unique_ptr<Expr> Parser::expression()
 {
     std::unique_ptr<Expr> left = term();
-    while(match(TokenType::PLUS)|| match(TokenType::PLUS))
+    while(match(TokenType::PLUS)|| match(TokenType::MINUS))
     {
         TokenType op = previous().type;
         std::unique_ptr<Expr> right = term();

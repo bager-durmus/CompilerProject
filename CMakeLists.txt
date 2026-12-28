@@ -13,6 +13,7 @@ add_executable(compiler
 	main.cpp
 	src/Lexer.cpp
 	src/Parser.cpp
+	src/CodeGenerator.cpp
 )
 
 target_include_directories(compiler PRIVATE include)

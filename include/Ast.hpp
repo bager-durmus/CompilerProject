@@ -15,7 +15,6 @@ struct Stmt
 struct NumberExpr : Expr
 {
     int val;
-
     NumberExpr(int val): val(val){}
 };
 

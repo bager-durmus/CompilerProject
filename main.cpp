@@ -2,6 +2,7 @@
 #include "Lexer.hpp"
 #include "Ast.hpp"
 #include "Parser.hpp"
+#include "CodeGenerator.hpp"
 #include <string>
 
 void printExpr(const Expr* e)
@@ -26,19 +27,17 @@ void printExpr(const Expr* e)
 
 int main()
 {
-    std::string source = "zeig 2 +  3 );";
+    std::string source = "zeig(20 / 2 * 5);";
     Lexer lexer(source);
     Parser parser(lexer.scanTokens());
     std::vector<std::unique_ptr<Stmt>> statements;
     statements = parser.parse(); 
-    for(size_t i = 0 ; i < statements.size() ; i++)
+    CodeGenerator generator;
+    std::vector<Instruction> instr = generator.generate(statements);
+
+    for(const auto & i : instr)
     {
-        auto z = dynamic_cast<const ZeigStmt*>(statements[i].get());
-        if(z)
-        {
-            printExpr(z->expr.get());
-        }
-       
+        std::cout<<toString(i.code)<<" : "<<i.val<<std::endl;
     }
 
 
