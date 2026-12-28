@@ -5,6 +5,8 @@
 #include "CodeGenerator.hpp"
 #include "Vm.hpp"
 #include <string>
+#include <fstream>
+#include <sstream>
 
 void printExpr(const Expr* e)
 {
@@ -26,9 +28,16 @@ void printExpr(const Expr* e)
 
 }
 
-int main()
+int main(int argc , char* argv[])
 {
-    std::string source = "zeig((5 + 2) * 10);zeig(10 - 4 - 3);zeig(20 / 2 * 5);zeig(7 / 2);zeig(1/0);";
+    if(argc < 2){std::cerr<<"Usage: compiler <file>\n"; return 1;}
+    std::ifstream file(argv[1]);
+    if(!file){std::cerr<< "Cannot open file\n"; return 1;}
+
+    std::stringstream buffer;
+    buffer<<file.rdbuf();
+    std::string source = buffer.str();
+
     Lexer lexer(source);
     Parser parser(lexer.scanTokens());
     std::vector<std::unique_ptr<Stmt>> statements;
