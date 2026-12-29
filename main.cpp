@@ -39,19 +39,25 @@ int main(int argc , char* argv[])
     std::string source = buffer.str();
 
     Lexer lexer(source);
-    Parser parser(lexer.scanTokens());
+    std::vector<Token> tokens = lexer.scanTokens();
+    Parser parser(tokens);
     std::vector<std::unique_ptr<Stmt>> statements;
     statements = parser.parse(); 
-    CodeGenerator generator;
-    std::vector<Instruction> instr = generator.generate(statements);
-    Vm vm;
+    //CodeGenerator generator;
+    //std::vector<Instruction> instr = generator.generate(statements);
+    //Vm vm;
 
-    for(const auto & i : instr)
+    //for(const auto & i : instr)
+    //{
+       // std::cout<<toString(i.code)<<" : "<<i.val<<std::endl;
+    //}
+    //vm.run(instr);
+
+    for(const auto& it : tokens)
     {
-        std::cout<<toString(i.code)<<" : "<<i.val<<std::endl;
-    }
-    vm.run(instr);
+        std::cout<<toString(it.type)<<" : "<<it.lexeme<<std::endl;
 
+    }
 
     return EXIT_SUCCESS;
 }

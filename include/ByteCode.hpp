@@ -7,7 +7,9 @@ enum class OpCode
     MUL,
     SUB,
     DIV,
-    PRINT
+    PRINT,
+    LOAD,
+    STORE
 };
 
 struct  Instruction

@@ -15,7 +15,7 @@ class Parser
     Token advance();
     bool check(TokenType type);
     bool match(TokenType type);
-    void consume(TokenType type , std::string message);
+    Token consume(TokenType type , std::string message);
 
    
 
@@ -24,6 +24,9 @@ class Parser
     std::unique_ptr<Expr> term();
 
     std::unique_ptr<Stmt> statement();
+    std::unique_ptr<Stmt> seiStatement();
+    std::unique_ptr<Stmt> zeigStatement();
+    std::unique_ptr<Stmt> assingStatement();
 
     public:
     std::vector<std::unique_ptr<Stmt>>  parse();

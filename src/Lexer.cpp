@@ -88,6 +88,8 @@ void Lexer::scanToken()
     case '*':
         addToken(TokenType::STAR);
         break;
+    case '=':
+        addToken(TokenType::EQUAL);
     case '\n':
         line++;
         break;

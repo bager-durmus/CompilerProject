@@ -28,8 +28,33 @@ struct BinaryExpr : Expr
         : left(std::move(left)) , op(op), right(std::move(right)){}
 };
 
+struct VaribaleExpr : Expr
+{
+    std::string name;
+    VaribaleExpr(std::string name): name(name){}
+};
+
+
+
+
 struct ZeigStmt : Stmt
 {
     std::unique_ptr<Expr> expr;
     ZeigStmt(std::unique_ptr<Expr> expr): expr(std::move(expr)){}
+};
+
+struct SeiStmt : Stmt
+{
+    bool isMut;
+    std::string name;
+    std::unique_ptr<Expr> expr; 
+    SeiStmt(bool isMut , std::string name , std::unique_ptr<Expr> expr):
+            isMut(isMut) , name(name), expr(std::move(expr)){}
+};
+
+struct AssignStmt : Stmt
+{
+    std::string name;
+    std::unique_ptr<Expr> expr;
+    AssignStmt(std::string name, std::unique_ptr<Expr> expr) : name(name) , expr(std::move(expr)){}
 };
