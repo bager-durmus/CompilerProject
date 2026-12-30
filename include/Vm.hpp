@@ -6,6 +6,7 @@ class Vm
 {
     private:
     std::vector<int> stack;
+    std::vector<int> values;
     void push(int elem);
     int pop();
     

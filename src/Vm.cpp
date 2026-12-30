@@ -55,6 +55,20 @@ void Vm::run(const std::vector<Instruction> &instr)
             push(div);
             break;
             }
+            case (OpCode::LOAD):
+            if(it.val >= values.size()){throw std::runtime_error("Val err in VM");}
+            push(values[it.val]);
+            break;
+            case (OpCode::STORE):
+            if(it.val == values.size())
+            {
+                values.push_back(pop());
+            }
+            else
+            {
+                values[it.val] = pop();
+            }
+            break;
         }
     }
 }

@@ -4,6 +4,7 @@
 #include "Parser.hpp"
 #include "CodeGenerator.hpp"
 #include "Vm.hpp"
+#include "SemanticAnalyzer.hpp"
 #include <string>
 #include <fstream>
 #include <sstream>
@@ -43,21 +44,25 @@ int main(int argc , char* argv[])
     Parser parser(tokens);
     std::vector<std::unique_ptr<Stmt>> statements;
     statements = parser.parse(); 
-    //CodeGenerator generator;
-    //std::vector<Instruction> instr = generator.generate(statements);
-    //Vm vm;
-
-    //for(const auto & i : instr)
-    //{
-       // std::cout<<toString(i.code)<<" : "<<i.val<<std::endl;
-    //}
-    //vm.run(instr);
-
-    for(const auto& it : tokens)
+    CodeGenerator generator;
+    Vm vm;
+    SemanticAnalyzer sm;
+    sm.analyze(statements);
+std::vector<Instruction> instr = generator.generate(statements);
+    for(const auto & i : instr)
     {
-        std::cout<<toString(it.type)<<" : "<<it.lexeme<<std::endl;
-
+        std::cout<<toString(i.code)<<" : "<<i.val<<std::endl;
     }
+    
+    
+    
+    vm.run(instr);
+
+    //for(const auto& it : tokens)
+    //{
+      //  std::cout<<toString(it.type)<<" : "<<it.lexeme<<std::endl;
+
+    //}
 
     return EXIT_SUCCESS;
 }

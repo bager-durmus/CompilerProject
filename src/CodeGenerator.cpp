@@ -9,7 +9,7 @@ OpCode CodeGenerator::typeToCode(TokenType type)
     case TokenType::SLASH: return OpCode::DIV;
     case TokenType::STAR: return OpCode::MUL;
     default:
-    throw std::runtime_error("Error : ungultige] Operator");
+    throw std::runtime_error("Error : ungultig Operator");
     }
 }
 
@@ -25,13 +25,30 @@ void CodeGenerator::genExpr(const Expr* e)
         genExpr(c->right.get());
         instructions.push_back(Instruction(typeToCode(c->op) , 0));
     }
+    else if(auto c = dynamic_cast<const VaribaleExpr*>(e))
+    {
+        instructions.push_back(Instruction(OpCode::LOAD , c->slot));
+    }
 }
 
 void CodeGenerator::genStmt(const Stmt* s)
 {
-    auto c = dynamic_cast<const ZeigStmt*>(s);
-    genExpr(c->expr.get());
-    instructions.push_back(Instruction(OpCode::PRINT, 0)); 
+    if(auto c = dynamic_cast<const ZeigStmt*>(s))
+    {
+        genExpr(c->expr.get());
+        instructions.push_back(Instruction(OpCode::PRINT, 0)); 
+    }
+    else if(auto c = dynamic_cast<const SeiStmt*>(s))
+    {
+        genExpr(c->expr.get());
+        instructions.push_back(Instruction(OpCode::STORE , c->slot));
+    }
+    else if(auto c = dynamic_cast<const AssignStmt*>(s))
+    {
+        genExpr(c->expr.get());
+        instructions.push_back(Instruction(OpCode::STORE , c->slot));
+    }
+    
 }
 
 std::vector<Instruction> CodeGenerator::generate(const std::vector<std::unique_ptr<Stmt>>& statements)

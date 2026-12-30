@@ -30,6 +30,7 @@ struct BinaryExpr : Expr
 
 struct VaribaleExpr : Expr
 {
+    int slot = -1;
     std::string name;
     VaribaleExpr(std::string name): name(name){}
 };
@@ -47,6 +48,7 @@ struct SeiStmt : Stmt
 {
     bool isMut;
     std::string name;
+    int slot = -1;
     std::unique_ptr<Expr> expr; 
     SeiStmt(bool isMut , std::string name , std::unique_ptr<Expr> expr):
             isMut(isMut) , name(name), expr(std::move(expr)){}
@@ -54,6 +56,7 @@ struct SeiStmt : Stmt
 
 struct AssignStmt : Stmt
 {
+    int slot = -1;
     std::string name;
     std::unique_ptr<Expr> expr;
     AssignStmt(std::string name, std::unique_ptr<Expr> expr) : name(name) , expr(std::move(expr)){}

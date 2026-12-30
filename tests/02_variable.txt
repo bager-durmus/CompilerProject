@@ -1,6 +1,11 @@
 sei y = 10;
 
-sei mut x = 5;
+zeig(y);
 
-x = y + 10;
+sei mut x = 15;
 
+zeig(x);
+
+x =  y - x;
+
+zeig((x + y)*2);

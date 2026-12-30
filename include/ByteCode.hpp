@@ -28,7 +28,9 @@ inline static const char* toString(OpCode code)
     case OpCode::MUL: return "MUL";      
     case OpCode::SUB: return "SUB";      
     case OpCode::DIV: return "DIV";
-    case OpCode::PRINT: return "PRINT";      
+    case OpCode::PRINT: return "PRINT";  
+    case OpCode::STORE: return "STORE";    
+    case OpCode::LOAD: return "LOAD";    
     default:
         return "UNGULTIG";
     }

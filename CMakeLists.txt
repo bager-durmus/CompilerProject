@@ -15,6 +15,7 @@ add_executable(compiler
 	src/Parser.cpp
 	src/CodeGenerator.cpp
 	src/Vm.cpp
+	src/SemanticAnalyzer.cpp
 )
 
 target_include_directories(compiler PRIVATE include)
