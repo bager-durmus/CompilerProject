@@ -12,12 +12,14 @@ Output: `70`
 - parentheses 
 - `zeig` (print)
 - variables (`sei` , `mut`)
+```
   {
     sei x = 5;
     sei mut y = 10;
     y = 0 //ok
     x = 0 //compiler error
   }
+ ``` 
 
 ## Planned(not implemented yet)
 
