@@ -53,7 +53,7 @@ char Lexer::peekNext()
 
 bool Lexer::match(char expected)
 {
-    if(isAtEnd() || source[current] != expected)
+    if(isAtEnd() || peek() != expected)
     {
         return false;
     }
@@ -79,7 +79,14 @@ void Lexer::scanToken()
     case '-':
         addToken(TokenType::MINUS);
         break;
-    case '/':
+    case '/': if(match('/'))
+    {
+        while(!isAtEnd() && !match('\n'))
+        {
+            advance();
+        }
+        break;
+    }
         addToken(TokenType::SLASH);
         break;
     case '.':
