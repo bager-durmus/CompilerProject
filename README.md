@@ -11,17 +11,20 @@ Output: `70`
 - integers and `+ - / *`
 - parentheses 
 - `zeig` (print)
+- variables (`sei` , `mut`)
+  {
+    sei x = 5;
+    sei mut y = 10;
+    y = 0 //ok
+    x = 0 //compiler error
+  }
 
 ## Planned(not implemented yet)
 
-- variables (`sei` , `mut`)
+
 - types , wenn , loops , functions
 
 ``` 
-    sei x = 5;
-    sei mut y = 5;
-    y = 10; //ok
-    x = 10; //compiler error 
 
     wenn(x > 3){
         zeig(x);
@@ -37,7 +40,7 @@ Output: `70`
 ```
 cmake -S . -B build
 cmake --build build
-./build/compiler
+./build/compiler tets/02_variable.txt
 ```
 
 
