@@ -96,7 +96,16 @@ void Lexer::scanToken()
         addToken(TokenType::STAR);
         break;
     case '=':
-        addToken(TokenType::EQUAL);
+        match('=') ? addToken(TokenType::EQUAL_EQUAL) : addToken(TokenType::EQUAL);
+        break;
+    case '>': 
+        match('=') ? addToken(TokenType::GREATER_EQUAL) : addToken(TokenType::GREATER);
+        break;
+    case '<': 
+        match('=') ? addToken(TokenType::LESS_EQUAL) : addToken(TokenType::LESS);
+        break;
+    case '!':
+        match('=') ? addToken(TokenType::BANG_EQUAL) : addToken(TokenType::BANG);
     case '\n':
         line++;
         break;
@@ -108,6 +117,12 @@ void Lexer::scanToken()
         break;
     case ')':
         addToken(TokenType::RPAREN);
+        break;
+    case '{':
+        addToken(TokenType::LBRACE);
+        break;
+    case '}':
+        addToken(TokenType::RBRACE);
         break;
     case '\r':
         break;
@@ -126,7 +141,7 @@ void Lexer::scanToken()
         }
         else
         {
-            std::cout<<"Error on line "<<line<<std::endl;
+            std::cout<<"Undefined Token at line -> "<<line<< " ("<< source[current-1]<<") "<<std::endl;
         }
         
         break;

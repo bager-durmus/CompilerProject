@@ -1,6 +1,7 @@
 #pragma once
 #include "TokenList.hpp"
 #include <memory>
+#include <vector>
 
 struct Expr
 {
@@ -60,4 +61,22 @@ struct AssignStmt : Stmt
     std::string name;
     std::unique_ptr<Expr> expr;
     AssignStmt(std::string name, std::unique_ptr<Expr> expr) : name(name) , expr(std::move(expr)){}
+};
+
+struct IfStmt : Stmt
+{
+    std::unique_ptr<Expr> expr;
+    std::unique_ptr<Stmt> elseBranch;
+    std::unique_ptr<Stmt> thenBranch;
+    
+
+    IfStmt(std::unique_ptr<Expr> expr ,std::unique_ptr<Stmt> elseBranch, std::unique_ptr<Stmt> thenBranch )
+    : expr(std::move(expr)) , elseBranch(std::move(elseBranch)), thenBranch(std::move(thenBranch)){}
+};
+
+struct BlockStmt : Stmt
+{
+    std::vector<std::unique_ptr<Stmt>> body;
+    BlockStmt(std::vector<std::unique_ptr<Stmt>> body) : 
+        body(std::move(body)){}
 };

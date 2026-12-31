@@ -14,7 +14,7 @@ void printExpr(const Expr* e)
     if(auto c = dynamic_cast<const NumberExpr*>(e) )
     {
        
-        std::cout<<c->val;
+        std::cout<<c->val<<std::endl;
     }
     else if(auto c = dynamic_cast<const BinaryExpr*>(e))
     {
@@ -24,9 +24,48 @@ void printExpr(const Expr* e)
         printExpr(c->left.get());
         std::cout<<" ";
         printExpr(c->right.get());
-        std::cout<<")";
+        std::cout<<")"<<std::endl;        
+    }
+    else if(auto c = dynamic_cast<const VaribaleExpr*>(e))
+    {
+        std::cout<<c->name;
     }
 
+}
+
+void printStmt(const Stmt* s)
+{
+    if(auto c = dynamic_cast<const ZeigStmt*>(s))
+    {
+        std::cout<<"zeig"<<std::endl;
+        printExpr(c->expr.get());
+    }
+    else if(auto c = dynamic_cast<const SeiStmt*>(s))
+    {
+        std::cout<<"sei "<<c->name<<" ";
+        printExpr(c->expr.get());
+    }
+    else if(auto c = dynamic_cast<const AssignStmt*>(s))
+    {
+        std::cout<<"assign "<<c->name<<std::endl;
+        printExpr(c->expr.get());
+    }
+    else if(auto c = dynamic_cast<const IfStmt*>(s))
+    {
+        std::cout<<"wenn ";
+        printExpr(c->expr.get());
+        printStmt(c->thenBranch.get());
+        std::cout<<"sonst "<<std::endl;
+        printStmt(c->elseBranch.get());
+    }
+    else if (auto c = dynamic_cast<const BlockStmt*>(s))
+    {
+        std::cout<<"block"<<std::endl;
+        for(size_t i = 0 ; i < c->body.size() ; i++)
+        {
+            printStmt(c->body[i].get());
+        }
+    }
 }
 
 int main(int argc , char* argv[])
@@ -41,28 +80,34 @@ int main(int argc , char* argv[])
 
     Lexer lexer(source);
     std::vector<Token> tokens = lexer.scanTokens();
+     for(const auto& it : tokens)
+{
+        std::cout<<toString(it.type)<<" : "<<it.lexeme<<std::endl;
+
+    }
     Parser parser(tokens);
     std::vector<std::unique_ptr<Stmt>> statements;
     statements = parser.parse(); 
-    CodeGenerator generator;
-    Vm vm;
-    SemanticAnalyzer sm;
-    sm.analyze(statements);
-std::vector<Instruction> instr = generator.generate(statements);
-    for(const auto & i : instr)
+    //CodeGenerator generator;
+   // Vm vm;
+   // SemanticAnalyzer sm;
+    //sm.analyze(statements);
+    //std::vector<Instruction> instr = generator.generate(statements);
+    //for(const auto & i : instr)
+    //{
+    //    std::cout<<toString(i.code)<<" : "<<i.val<<std::endl;
+    //}
+   
+    
+    for(const auto& s : statements)
     {
-        std::cout<<toString(i.code)<<" : "<<i.val<<std::endl;
+        printStmt(s.get());
     }
     
     
-    
-    vm.run(instr);
+   // vm.run(instr);
 
-    //for(const auto& it : tokens)
-    //{
-      //  std::cout<<toString(it.type)<<" : "<<it.lexeme<<std::endl;
 
-    //}
 
     return EXIT_SUCCESS;
 }

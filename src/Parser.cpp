@@ -3,6 +3,8 @@
 #include <string>
 #include <stdexcept>
 #include <iostream>
+#include "TokenList.hpp"
+
 Token Parser::peek()
 {
     return tokens[current];
@@ -92,13 +94,37 @@ std::unique_ptr<Expr> Parser::term()
     return left;
 }
 
-std::unique_ptr<Expr> Parser::expression()
+std::unique_ptr<Expr> Parser::comparison()
 {
     std::unique_ptr<Expr> left = term();
     while(match(TokenType::PLUS)|| match(TokenType::MINUS))
     {
         TokenType op = previous().type;
-        std::unique_ptr<Expr> right = term();
+        std::unique_ptr<Expr>right = term();
+        left = std::make_unique<BinaryExpr> (std::move(left), op , std::move(right));
+    }
+    return left;
+}
+
+std::unique_ptr<Expr> Parser::equality()
+{
+    std::unique_ptr<Expr> left = comparison();
+    while(match(TokenType::LESS) || match(TokenType::LESS_EQUAL) || match(TokenType::GREATER) || match(TokenType::GREATER_EQUAL))
+    {
+        TokenType op = previous().type;
+        std::unique_ptr<Expr> right = comparison();
+        left = std::make_unique<BinaryExpr>(std::move(left) , op , std::move(right));
+    }
+    return left;
+}
+
+std::unique_ptr<Expr> Parser::expression()
+{
+    std::unique_ptr<Expr> left = equality();
+    while(match(TokenType::EQUAL_EQUAL)|| match(TokenType::BANG_EQUAL))
+    {
+        TokenType op = previous().type;
+        std::unique_ptr<Expr> right = equality();
         left = std::make_unique<BinaryExpr>(std::move(left) ,op , std::move(right));
     }
     return left;
@@ -139,6 +165,39 @@ std::unique_ptr<Stmt> Parser::assingStatement()
     return std::make_unique<AssignStmt> (t.lexeme , std::move(expr));
 }
 
+std::unique_ptr<Stmt> Parser::blockStatement()
+{
+    std::vector<std::unique_ptr<Stmt>> body;
+    while(!isAtEnd() && !match(TokenType::RBRACE))
+    {
+        body.push_back(statement());
+    }
+    return std::make_unique<BlockStmt> (std::move(body));
+}
+
+std::unique_ptr<Stmt> Parser::ifStatement()
+{
+    consume(TokenType::LPAREN , "Error : LPAREN expected");
+    std::unique_ptr<Expr> expr = expression();
+    consume(TokenType::RPAREN, "Error : RPAREN expected");
+    consume(TokenType::LBRACE , "Error : LBRACE expected");
+    std::unique_ptr<Stmt> thenBranch = blockStatement();
+    std::unique_ptr<Stmt> elseBranch;
+    while(match(TokenType::SONST))
+    {
+        if(match(TokenType::LBRACE))
+        {
+            elseBranch = blockStatement();
+        }
+        else
+        {
+            elseBranch = statement();
+        }
+    }
+    
+    return std::make_unique<IfStmt> (std::move(expr) , std::move(elseBranch), std::move(thenBranch) );
+}
+
 std::unique_ptr<Stmt> Parser::statement()
 {
     Token t = advance();
@@ -147,6 +206,7 @@ std::unique_ptr<Stmt> Parser::statement()
         case TokenType::ZEIG : return zeigStatement();
         case TokenType::SEI : return seiStatement();
         case TokenType::IDENTIFIER : return assingStatement();
+        case TokenType::WENN : return ifStatement();
         default:
         throw std::runtime_error("Error : Statement");
     }

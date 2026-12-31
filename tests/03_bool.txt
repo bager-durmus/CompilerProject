@@ -1,0 +1,16 @@
+sei mut x = 2 ;
+
+sei y = x;
+
+wenn(y == x)
+{
+    x = x + y;
+}
+sonst wenn(y >= x)
+{
+    x = x - y;
+}
+sonst
+{
+    x = 0;
+}

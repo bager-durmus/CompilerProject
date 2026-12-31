@@ -3,13 +3,14 @@
 #include <vector>
 #include <unordered_map>
 
-
 struct Symbol
 {
     bool isMutable;
     int slot;
     Symbol(bool isMutable , int slot) : isMutable(isMutable) , slot(slot){}
 };
+
+
 
 class SemanticAnalyzer
 {
